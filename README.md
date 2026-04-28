@@ -61,7 +61,7 @@ src/
 
 ## Demo
 
-[Link al deploy en Vercel — completar después del deploy]
+[https://chat-app-hazel-rho.vercel.app](https://chat-app-hazel-rho.vercel.app)
 
 ## Autor
 

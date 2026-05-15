@@ -1,11 +1,23 @@
 import { useState } from 'react'
+import { useNavigate, useMatch } from 'react-router-dom'
 import ChatItem from '../ChatItem/ChatItem'
 import { useChat } from '../../context/ChatContext'
 import './Sidebar.css'
 
 function Sidebar() {
-    const { chats, activeChatId, handleSelectChat, handleAddChat } = useChat()
+    const { chats, handleAddChat } = useChat()
+    const navigate = useNavigate()
+    const match = useMatch('/chat/:id')
+    const activeChatId = match ? parseInt(match.params.id, 10) : null
+    
     const [searchText, setSearchText] = useState('')
+
+    const onAddChat = () => {
+        const newId = handleAddChat()
+        if (newId) {
+            navigate(`/chat/${newId}`)
+        }
+    }
 
     const filteredChats = chats.filter(chat =>
         chat.name.toLowerCase().includes(searchText.toLowerCase())
@@ -15,7 +27,7 @@ function Sidebar() {
         <div className="sidebar">
             <div className="sidebar-header">
                 <h2>Chats</h2>
-                <button className="add-chat-btn" onClick={handleAddChat}>+</button>
+                <button className="add-chat-btn" onClick={onAddChat}>+</button>
             </div>
 
             <div className="search-container">
@@ -34,7 +46,7 @@ function Sidebar() {
                         key={chat.id}
                         chat={chat}
                         isActive={chat.id === activeChatId}
-                        onSelect={handleSelectChat}
+                        onSelect={() => navigate(`/chat/${chat.id}`)}
                     />
                 ))}
             </div>

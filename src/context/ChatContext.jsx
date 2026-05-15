@@ -27,10 +27,7 @@ export function ChatProvider({ children }) {
         { id: 2, name: 'Carlos Ruiz', status: 'offline', messages: [] }
     ])
 
-    const [activeChatId, setActiveChatId] = useState(1)
-    const [showChat, setShowChat] = useState(window.innerWidth > 768)
-
-    function handleSendMessage(text) {
+    function handleSendMessage(chatId, text) {
         const userMessage = {
             id: Date.now(),
             text: text,
@@ -40,7 +37,7 @@ export function ChatProvider({ children }) {
 
         setChats(prevChats =>
             prevChats.map(chat =>
-                chat.id === activeChatId
+                chat.id === chatId
                     ? { ...chat, messages: [...chat.messages, userMessage] }
                     : chat
             )
@@ -60,7 +57,7 @@ export function ChatProvider({ children }) {
 
             setChats(prevChats =>
                 prevChats.map(chat =>
-                    chat.id === activeChatId
+                    chat.id === chatId
                         ? { ...chat, messages: [...chat.messages, botMessage] }
                         : chat
                 )
@@ -70,7 +67,7 @@ export function ChatProvider({ children }) {
 
     function handleAddChat() {
         const name = prompt('Nombre del nuevo chat:')
-        if (!name || name.trim() === '') return
+        if (!name || name.trim() === '') return null
 
         const newChat = {
             id: Date.now(),
@@ -80,24 +77,14 @@ export function ChatProvider({ children }) {
         }
 
         setChats(prevChats => [...prevChats, newChat])
-        setActiveChatId(newChat.id)
-        setShowChat(true)
-    }
-
-    function handleSelectChat(id) {
-        setActiveChatId(id)
-        setShowChat(true)
+        return newChat.id
     }
 
     return (
         <ChatContext.Provider value={{
             chats,
-            activeChatId,
-            showChat,
-            setShowChat,
             handleSendMessage,
-            handleAddChat,
-            handleSelectChat
+            handleAddChat
         }}>
             {children}
         </ChatContext.Provider>

@@ -104,8 +104,4 @@
     .back-btn {
         display: block;
     }
-
-    .chat-window.empty {
-        display: none;
-    }
 }

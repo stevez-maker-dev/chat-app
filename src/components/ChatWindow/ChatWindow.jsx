@@ -1,11 +1,15 @@
 import { useState, useEffect, useRef } from 'react'
+import { useParams, useNavigate } from 'react-router-dom'
 import Message from '../Message/Message'
 import { useChat } from '../../context/ChatContext'
 import './ChatWindow.css'
 
 function ChatWindow() {
-    const { chats, activeChatId, showChat, setShowChat, handleSendMessage } = useChat()
-    const chat = chats.find(c => c.id === activeChatId)
+    const { id } = useParams()
+    const navigate = useNavigate()
+    const chatId = parseInt(id, 10)
+    const { chats, handleSendMessage } = useChat()
+    const chat = chats.find(c => c.id === chatId)
     const [inputText, setInputText] = useState('')
     const messagesEndRef = useRef(null)
 
@@ -15,7 +19,7 @@ function ChatWindow() {
 
     function handleSend() {
         if (inputText.trim() === '') return
-        handleSendMessage(inputText)
+        handleSendMessage(chatId, inputText)
         setInputText('')
     }
 
@@ -23,10 +27,10 @@ function ChatWindow() {
         if (e.key === 'Enter') handleSend()
     }
 
-    if (!showChat || !chat) {
+    if (!chat) {
         return (
             <div className="chat-window empty">
-                <p>Seleccioná un chat para empezar</p>
+                <p>Chat no encontrado</p>
             </div>
         )
     }
@@ -34,7 +38,7 @@ function ChatWindow() {
     return (
         <div className="chat-window">
             <div className="chat-header">
-                <button className="back-btn" onClick={() => setShowChat(false)}>←</button>
+                <button className="back-btn" onClick={() => navigate('/')}>←</button>
                 <div className="avatar">{chat.name.charAt(0)}</div>
                 <div>
                     <h3>{chat.name}</h3>

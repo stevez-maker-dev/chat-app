@@ -16,6 +16,8 @@
     max-width: 65%;
     padding: 8px 12px;
     border-radius: 8px;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .message.user .message-bubble {
